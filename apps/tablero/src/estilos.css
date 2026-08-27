@@ -1,0 +1,294 @@
+/* Tablero de Control — Eleevate
+ *
+ * Un solo archivo de estilos a propósito. Es una herramienta interna que ve
+ * una persona en una pantalla; meterle un framework de CSS sería más build
+ * que producto.
+ *
+ * Oscuro por defecto: esto se mira de reojo mientras se hace otra cosa, a
+ * veces desde el celular a las once de la noche.
+ */
+
+:root {
+  --tinta:        #0B0E11;
+  --superficie:   #14181D;
+  --superficie-2: #1B2027;
+  --linea:        rgba(255, 255, 255, 0.09);
+  --texto:        #E8EDF2;
+  --texto-suave:  #93A0AD;
+
+  --verde:  #34C77B;
+  --ambar:  #E9B949;
+  --rojo:   #E85A5A;
+  --gris:   #5A6672;
+  --acento: #4C8DFF;
+
+  --ff: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", sans-serif;
+  --ff-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, monospace;
+
+  --r: 12px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--tinta);
+  color: var(--texto);
+  font-family: var(--ff);
+  -webkit-font-smoothing: antialiased;
+}
+
+a { color: var(--acento); }
+
+.envoltura {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 24px 20px 64px;
+}
+
+/* --- cabecera --- */
+
+.cabecera {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 16px;
+  flex-wrap: wrap;
+  margin-bottom: 20px;
+}
+
+.marca {
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  margin: 0;
+}
+
+.marca span { color: var(--texto-suave); font-weight: 500; }
+
+.sutil { color: var(--texto-suave); font-size: 13px; }
+
+/* --- resumen --- */
+
+.resumen {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.dato {
+  background: var(--superficie);
+  border: 1px solid var(--linea);
+  border-radius: var(--r);
+  padding: 14px 16px;
+}
+
+.dato b {
+  display: block;
+  font-size: 26px;
+  font-weight: 700;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+}
+
+.dato small { color: var(--texto-suave); font-size: 12px; }
+
+/* --- tarjetas de cliente --- */
+
+.rejilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+  gap: 12px;
+}
+
+.tarjeta {
+  background: var(--superficie);
+  border: 1px solid var(--linea);
+  border-left: 4px solid var(--gris);
+  border-radius: var(--r);
+  padding: 16px;
+  cursor: pointer;
+  text-align: left;
+  width: 100%;
+  font: inherit;
+  color: inherit;
+  transition: background 120ms ease, transform 120ms ease;
+}
+
+.tarjeta:hover { background: var(--superficie-2); }
+.tarjeta:active { transform: translateY(1px); }
+
+.tarjeta.verde { border-left-color: var(--verde); }
+.tarjeta.ambar { border-left-color: var(--ambar); }
+.tarjeta.rojo  { border-left-color: var(--rojo); }
+.tarjeta.gris  { border-left-color: var(--gris); opacity: 0.72; }
+
+.tarjeta h2 {
+  margin: 0 0 2px;
+  font-size: 16px;
+  font-weight: 650;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.punto {
+  width: 9px; height: 9px;
+  border-radius: 50%;
+  flex: none;
+  background: var(--gris);
+}
+.punto.verde { background: var(--verde); }
+.punto.ambar { background: var(--ambar); }
+.punto.rojo  { background: var(--rojo); }
+
+/* El rojo late. Es la única animación del tablero, para que sea la que se
+   vea desde el otro lado del cuarto. */
+.punto.rojo { animation: pulso 1.8s ease-in-out infinite; }
+@keyframes pulso {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(232, 90, 90, 0.55); }
+  50%      { box-shadow: 0 0 0 6px rgba(232, 90, 90, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .punto.rojo { animation: none; }
+}
+
+.renglon {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 13px;
+  color: var(--texto-suave);
+  margin-top: 8px;
+}
+
+.renglon b { color: var(--texto); font-weight: 600; font-variant-numeric: tabular-nums; }
+
+.etiquetas { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+
+.etiqueta {
+  font-size: 11px;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid var(--linea);
+  color: var(--texto-suave);
+}
+.etiqueta.rojo  { color: var(--rojo);  border-color: rgba(232, 90, 90, 0.35); }
+.etiqueta.ambar { color: var(--ambar); border-color: rgba(233, 185, 73, 0.35); }
+
+/* --- ficha --- */
+
+.volver {
+  background: none;
+  border: none;
+  color: var(--texto-suave);
+  font: inherit;
+  cursor: pointer;
+  padding: 0 0 12px;
+}
+.volver:hover { color: var(--texto); }
+
+.seccion { margin-top: 28px; }
+.seccion h3 {
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--texto-suave);
+  margin: 0 0 10px;
+  font-weight: 600;
+}
+
+.lista { display: flex; flex-direction: column; gap: 8px; }
+
+.fila {
+  background: var(--superficie);
+  border: 1px solid var(--linea);
+  border-radius: 10px;
+  padding: 12px 14px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.fila .crece { flex: 1; min-width: 0; }
+.fila .nombre { font-weight: 600; font-size: 14px; }
+.fila .abajo { color: var(--texto-suave); font-size: 12px; margin-top: 2px; }
+
+.mono { font-family: var(--ff-mono); font-size: 12px; }
+
+/* --- interruptor de módulo --- */
+
+.interruptor {
+  position: relative;
+  width: 42px; height: 24px;
+  border-radius: 999px;
+  border: 1px solid var(--linea);
+  background: var(--superficie-2);
+  cursor: pointer;
+  flex: none;
+  transition: background 140ms ease;
+}
+.interruptor::after {
+  content: '';
+  position: absolute;
+  top: 2px; left: 2px;
+  width: 18px; height: 18px;
+  border-radius: 50%;
+  background: var(--texto-suave);
+  transition: transform 140ms ease, background 140ms ease;
+}
+.interruptor[aria-checked='true'] { background: rgba(52, 199, 123, 0.22); border-color: rgba(52, 199, 123, 0.45); }
+.interruptor[aria-checked='true']::after { transform: translateX(18px); background: var(--verde); }
+.interruptor:disabled { opacity: 0.4; cursor: not-allowed; }
+
+/* --- acceso --- */
+
+.acceso {
+  max-width: 380px;
+  margin: 18vh auto 0;
+  text-align: center;
+  padding: 0 20px;
+}
+
+.acceso h1 { font-size: 22px; margin: 0 0 6px; }
+.acceso p { color: var(--texto-suave); font-size: 14px; line-height: 1.5; }
+
+.acceso form { display: flex; flex-direction: column; gap: 10px; margin-top: 20px; }
+
+input[type='email'] {
+  background: var(--superficie);
+  border: 1px solid var(--linea);
+  border-radius: 10px;
+  padding: 12px 14px;
+  color: var(--texto);
+  font: inherit;
+  width: 100%;
+}
+input[type='email']:focus { outline: 2px solid var(--acento); outline-offset: -1px; }
+
+button.principal {
+  background: var(--acento);
+  border: none;
+  border-radius: 10px;
+  padding: 12px 16px;
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+button.principal:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.aviso {
+  border-radius: 10px;
+  padding: 12px 14px;
+  font-size: 13px;
+  line-height: 1.5;
+  border: 1px solid var(--linea);
+  background: var(--superficie);
+}
+.aviso.malo { border-color: rgba(232, 90, 90, 0.4); color: var(--rojo); }
+.aviso.bueno { border-color: rgba(52, 199, 123, 0.4); color: var(--verde); }
+
+.vacio { color: var(--texto-suave); font-size: 14px; padding: 8px 0; }

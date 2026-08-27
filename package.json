@@ -1,0 +1,14 @@
+{
+  "name": "eleevate-control",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "description": "Plano de control de los sistemas POS de Eleevate: quien tiene que, en que version, y si esta vivo",
+  "packageManager": "pnpm@9.15.0",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "dev": "pnpm --filter @eleevate/tablero dev",
+    "build": "pnpm -r --if-present build",
+    "typecheck": "pnpm -r --if-present typecheck"
+  }
+}

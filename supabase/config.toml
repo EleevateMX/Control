@@ -1,0 +1,8 @@
+# Configuracion del CLI de Supabase para Eleevate Control.
+project_id = "bqkykkizajsnbiaptfae"
+
+[functions.latido]
+# Los POS de los clientes no tienen sesion de Supabase en Control: se
+# autentican con su token_latido, que la funcion valida por dentro. Exigir un
+# JWT aqui haria falso el modelo entero.
+verify_jwt = false

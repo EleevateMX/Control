@@ -1,0 +1,55 @@
+# Despliega el tablero de Control a Cloudflare Pages.
+#
+# Qué configurar UNA vez en GitHub (repo -> Settings -> Secrets and variables
+# -> Actions):
+#
+#   Secrets:
+#     CLOUDFLARE_API_TOKEN    -> token con permiso "Cloudflare Pages: Edit"
+#     CLOUDFLARE_ACCOUNT_ID   -> Account ID (Workers & Pages, panel derecho)
+#     VITE_SUPABASE_ANON_KEY  -> la llave publicable de Eleevate Control
+#
+# La anon key es pública por diseño (viaja en el bundle del navegador de todas
+# formas), pero va como secret para no dejarla escrita en el repo.
+#
+# El service_role NUNCA va aquí.
+
+name: Deploy del tablero
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch: {}
+
+concurrency:
+  group: deploy-tablero
+  cancel-in-progress: false
+
+jobs:
+  desplegar:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: pnpm
+
+      - name: Instalar
+        run: pnpm install --frozen-lockfile
+
+      # Compila con `tsc --noEmit` primero: si el tablero no compila, no sube.
+      - name: Construir
+        env:
+          VITE_SUPABASE_URL: https://bqkykkizajsnbiaptfae.supabase.co
+          VITE_SUPABASE_ANON_KEY: ${{ secrets.VITE_SUPABASE_ANON_KEY }}
+        run: pnpm --filter @eleevate/tablero build
+
+      - name: Publicar
+        uses: cloudflare/wrangler-action@v3
+        with:
+          apiToken: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          accountId: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          command: pages deploy apps/tablero/dist --project-name=eleevate-control
